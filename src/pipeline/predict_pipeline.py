@@ -14,15 +14,22 @@ class PredictPipeline:
             # ✅ Correct path handling for AWS
             BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-            model_path = os.path.join(BASE_DIR, "..", "..", "artifacts", "model.pkl")
-            preprocessor_path = os.path.join(BASE_DIR, "..", "..", "artifacts", "preprocessor.pkl")
-
-            # Normalize path
-            model_path = os.path.normpath(model_path)
-            preprocessor_path = os.path.normpath(preprocessor_path)
+            model_path = os.path.normpath(
+                os.path.join(BASE_DIR, "..", "..", "artifacts", "model.pkl")
+            )
+            preprocessor_path = os.path.normpath(
+                os.path.join(BASE_DIR, "..", "..", "artifacts", "preprocessor.pkl")
+            )
 
             print("Model path:", model_path)
             print("Preprocessor path:", preprocessor_path)
+
+            # ✅ Check if files exist (VERY useful for debugging)
+            if not os.path.exists(model_path):
+                raise Exception(f"Model file not found at {model_path}")
+
+            if not os.path.exists(preprocessor_path):
+                raise Exception(f"Preprocessor file not found at {preprocessor_path}")
 
             print("Before Loading")
             model = load_object(file_path=model_path)

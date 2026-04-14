@@ -75,7 +75,7 @@ class CustomData:
             raise CustomException(e, sys)
 
 
-# 🔍 Debug logs (optional)
+# 🔍 Debug logs (optional but useful)
 print("Current working dir:", os.getcwd())
 print("Files in cwd:", os.listdir())
 

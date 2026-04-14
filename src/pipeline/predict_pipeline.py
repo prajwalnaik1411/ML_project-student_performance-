@@ -11,13 +11,12 @@ class PredictPipeline:
 
     def predict(self, features):
         try:
-            # 🔥 FIX: absolute path based on project structure
+            # ✅ Correct path handling for AWS
             BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
             model_path = os.path.join(BASE_DIR, "..", "..", "artifacts", "model.pkl")
             preprocessor_path = os.path.join(BASE_DIR, "..", "..", "artifacts", "preprocessor.pkl")
 
-            # Normalize path (important for AWS)
             model_path = os.path.normpath(model_path)
             preprocessor_path = os.path.normpath(preprocessor_path)
 
@@ -49,7 +48,6 @@ class CustomData:
         reading_score: int,
         writing_score: int,
     ):
-
         self.gender = gender
         self.race_ethnicity = race_ethnicity
         self.parental_level_of_education = parental_level_of_education
@@ -76,9 +74,10 @@ class CustomData:
             raise CustomException(e, sys)
 
 
-# 🔍 Debug logs (safe to keep for now)
+# 🔍 Debug logs (temporary)
 print("Current working dir:", os.getcwd())
 print("Files in cwd:", os.listdir())
+
 if os.path.exists("artifacts"):
     print("Artifacts folder:", os.listdir("artifacts"))
 else:

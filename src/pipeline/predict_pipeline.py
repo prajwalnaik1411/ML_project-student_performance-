@@ -66,4 +66,8 @@ class CustomData:
 
         except Exception as e:
             raise CustomException(e, sys)
+import os
 
+print("Current working dir:", os.getcwd())
+print("Files in cwd:", os.listdir())
+print("Artifacts folder:", os.listdir("artifacts"))

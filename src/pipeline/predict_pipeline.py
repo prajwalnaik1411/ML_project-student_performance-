@@ -9,33 +9,35 @@ class PredictPipeline:
     def __init__(self):
         pass
 
-    def predict(self, features):
-        try:
-            # ✅ Correct path handling for AWS
-            BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+def predict(self, features):
+    try:
+        import os
 
-            model_path = os.path.join(BASE_DIR, "..", "..", "artifacts", "model.pkl")
-            preprocessor_path = os.path.join(BASE_DIR, "..", "..", "artifacts", "preprocessor.pkl")
+        # ✅ Correct path handling for AWS
+        BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-            # Normalize path
-            model_path = os.path.normpath(model_path)
-            preprocessor_path = os.path.normpath(preprocessor_path)
+        model_path = os.path.join(BASE_DIR, "..", "..", "artifacts", "model.pkl")
+        preprocessor_path = os.path.join(BASE_DIR, "..", "..", "artifacts", "preprocessor.pkl")
 
-            print("Model path:", model_path)
-            print("Preprocessor path:", preprocessor_path)
+        # Normalize path
+        model_path = os.path.normpath(model_path)
+        preprocessor_path = os.path.normpath(preprocessor_path)
 
-            print("Before Loading")
-            model = load_object(file_path=model_path)
-            preprocessor = load_object(file_path=preprocessor_path)
-            print("After Loading")
+        print("Model path:", model_path)
+        print("Preprocessor path:", preprocessor_path)
 
-            data_scaled = preprocessor.transform(features)
-            preds = model.predict(data_scaled)
+        print("Before Loading")
+        model = load_object(file_path=model_path)
+        preprocessor = load_object(file_path=preprocessor_path)
+        print("After Loading")
 
-            return preds
+        data_scaled = preprocessor.transform(features)
+        preds = model.predict(data_scaled)
 
-        except Exception as e:
-            raise CustomException(e, sys)
+        return preds
+
+    except Exception as e:
+        raise CustomException(e, sys)
 
 
 class CustomData:

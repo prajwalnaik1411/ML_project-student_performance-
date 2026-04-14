@@ -17,6 +17,7 @@ class PredictPipeline:
             model_path = os.path.join(BASE_DIR, "..", "..", "artifacts", "model.pkl")
             preprocessor_path = os.path.join(BASE_DIR, "..", "..", "artifacts", "preprocessor.pkl")
 
+            # Normalize path
             model_path = os.path.normpath(model_path)
             preprocessor_path = os.path.normpath(preprocessor_path)
 
